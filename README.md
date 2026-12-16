@@ -2,6 +2,12 @@
 
 ForeSmoke is a WPI team prototype that turns tracked objects in camera footage into reviewable incidents for blocked exits and fire-extinguisher access. A marked area and persistence checks help distinguish an obstruction from a brief pass-through. ForeSmoke received a Duane D. Pearsall Fire Protection Award at WPI Demo Day.
 
+## Recorded blocked-exit demo
+
+[Watch the real-camera demo](docs/portfolio/foresmoke-camera-demo.mp4) · [Preview frame](docs/portfolio/foresmoke-camera-demo.webp)
+
+A continuous 15-second excerpt from the staged blocked-exit test using the bundled `chair_2.mp4` footage. The three panels show the camera, detector output, and synchronized incident state. The run logs confirmation at 13.2 s and resolution at 18.8 s on the source timeline.
+
 ## Try the camera-free replay
 
 With Python 3.11 or newer, create and activate a virtual environment, then run these commands from the repository root:

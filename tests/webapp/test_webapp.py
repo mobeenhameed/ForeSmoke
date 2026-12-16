@@ -228,3 +228,17 @@ def test_sample_run_has_confirmed_and_resolved_incident(settings):
     assert [(e["event_type"], e["t_ms"]) for e in events] == [("incident_confirmed", 5000), ("incident_resolved", 9200)]
     assert events[0]["incident_id"] == events[1]["incident_id"]
     assert not seed(settings)                                   # idempotent
+
+
+def test_sample_metadata_uses_current_file_path(settings):
+    from foresmoke.webapp.videos import VideoStore
+
+    store = VideoStore(settings)
+    sample = settings.sample_videos_dir / "clip.mp4"
+    original = store._sample_meta("sample-clip", sample)
+    moved = settings.sample_videos_dir / "moved.mp4"
+    sample.rename(moved)
+
+    metadata = store._sample_meta("sample-clip", moved)
+    assert metadata["path"] == str(moved)
+    assert metadata["created_at"] == original["created_at"]

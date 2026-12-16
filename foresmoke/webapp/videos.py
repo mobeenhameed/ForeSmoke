@@ -44,7 +44,7 @@ class VideoStore:
         cached = read_json(self._meta_path(video_id))
         stat = path.stat()
         if cached and cached.get("mtime") == stat.st_mtime and cached.get("size") == stat.st_size:
-            return cached
+            return {**cached, "path": str(path)}
         meta = {"video_id": video_id, "name": path.name, "kind": "sample", "path": str(path),
                 "size": stat.st_size, "mtime": stat.st_mtime, "created_at": now_iso(), **probe_video(path)}
         write_json(self._meta_path(video_id), meta)

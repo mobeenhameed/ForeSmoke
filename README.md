@@ -1,6 +1,24 @@
-# ForeSmoke — merged perception and reasoning
+# ForeSmoke
 
-Person 1 camera package plus Person 2 reasoning branch. Processing runs locally on your Mac.
+ForeSmoke is a WPI team prototype that turns tracked objects in camera footage into reviewable incidents for blocked exits and fire-extinguisher access. A marked area and persistence checks help distinguish an obstruction from a brief pass-through. ForeSmoke received a Duane D. Pearsall Fire Protection Award at WPI Demo Day.
+
+## Try the camera-free replay
+
+With Python 3.11 or newer, create and activate a virtual environment, then run these commands from the repository root:
+
+```sh
+python -m pip install -e ".[dev]"
+python run_reasoning_demo.py
+python -m pytest -q
+```
+
+The fixture replays 52 synthetic observations. Look for the same incident ID in the two records saved to `runs/fixture/events.jsonl`: confirmation at **5.0 s** and resolution at **9.2 s**. The replay needs neither a camera nor model weights.
+
+[Replay poster](docs/portfolio/foresmoke-replay.webp) · [Silent replay walkthrough](docs/portfolio/foresmoke-replay.mp4) · [WPI Demo Day results](https://www.wpi.edu/news/announcements/celebrating-innovation-and-entrepreneurship-wpi-highlights-i3-lab-demo-day-2026)
+
+The walkthrough visualizes the synthetic input and engine output. Camera placement, occlusion, and detector quality affect performance on real footage. This is a prototype for reviewing observations.
+
+## Camera and saved-video workflows
 
 ## Install on macOS
 
